@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated operator profile and career combat stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "callsign": { "type": "string", "description": "Display callsign (2-24 chars)." },
+        "level": { "type": "integer", "description": "Operator progression level." },
+        "xp": { "type": "integer", "description": "Cumulative XP." },
+        "kills": { "type": "integer", "description": "Total career eliminations." },
+        "deaths": { "type": "integer", "description": "Total career deaths." },
+        "wins": { "type": "integer", "description": "Total match victories." },
+        "matchesPlayed": { "type": "integer", "description": "Total matches played." },
+        "selectedOperatorId": { "type": "string", "description": "Equipped operator ID." },
+        "activeLoadoutSlot": { "type": "integer", "description": "Active loadout index (0-4)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on create via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "callsign", "level", "xp", "kills", "deaths", "wins", "matchesPlayed", "selectedOperatorId", "activeLoadoutSlot", "createdAt", "updatedAt"]
+    },
+    "LoadoutConfig": {
+      "title": "LoadoutConfig",
+      "description": "Custom Gunsmith weapon loadout with attachments and camo.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "slotIndex": { "type": "integer", "description": "Slot index 0-4." },
+        "name": { "type": "string", "description": "Loadout display name." },
+        "primaryWeaponId": { "type": "string", "description": "Equipped primary weapon ID." },
+        "secondaryWeaponId": { "type": "string", "description": "Equipped secondary weapon ID." },
+        "opticId": { "type": "string", "description": "Optic attachment ID." },
+        "muzzleId": { "type": "string", "description": "Muzzle attachment ID." },
+        "barrelId": { "type": "string", "description": "Barrel attachment ID." },
+        "underbarrelId": { "type": "string", "description": "Underbarrel attachment ID." },
+        "magazineId": { "type": "string", "description": "Magazine attachment ID." },
+        "stockId": { "type": "string", "description": "Stock attachment ID." },
+        "camoId": { "type": "string", "description": "Weapon camo skin ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "slotIndex", "name", "primaryWeaponId", "secondaryWeaponId", "opticId", "muzzleId", "barrelId", "underbarrelId", "magazineId", "stockId", "camoId", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Player control, graphics, audio, and HUD customization preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sensitivity": { "type": "number" },
+        "adsSensitivity": { "type": "number" },
+        "sniperSensitivity": { "type": "number" },
+        "gyroSensitivity": { "type": "number" },
+        "gyroEnabled": { "type": "boolean" },
+        "autoFire": { "type": "boolean" },
+        "adsHold": { "type": "boolean" },
+        "aimAssist": { "type": "boolean" },
+        "invertY": { "type": "boolean" },
+        "sprintLock": { "type": "boolean" },
+        "graphicsQuality": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "ULTRA"] },
+        "targetFps": { "type": "integer" },
+        "fov": { "type": "number" },
+        "fogEnabled": { "type": "boolean" },
+        "shadowsEnabled": { "type": "boolean" },
+        "particlesEnabled": { "type": "boolean" },
+        "showFps": { "type": "boolean" },
+        "screenShake": { "type": "number" },
+        "masterVolume": { "type": "number" },
+        "sfxVolume": { "type": "number" },
+        "hitmarkerSound": { "type": "boolean" },
+        "hapticsEnabled": { "type": "boolean" },
+        "crosshairStyle": { "type": "string", "enum": ["CROSS", "DOT", "TACTICAL", "CIRCLE"] },
+        "crosshairColor": { "type": "string" },
+        "autoReload": { "type": "boolean" },
+        "buttonScale": { "type": "number" },
+        "buttonOpacity": { "type": "number" },
+        "hudPositions": { "type": "string", "description": "Compact key=x,y semicolon-delimited HUD layout coordinates." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sensitivity", "adsSensitivity", "sniperSensitivity", "gyroSensitivity", "gyroEnabled", "autoFire", "adsHold", "aimAssist", "invertY", "sprintLock", "graphicsQuality", "targetFps", "fov", "fogEnabled", "shadowsEnabled", "particlesEnabled", "showFps", "screenShake", "masterVolume", "sfxVolume", "hitmarkerSound", "hapticsEnabled", "crosshairStyle", "crosshairColor", "autoReload", "buttonScale", "buttonOpacity", "hudPositions", "createdAt", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Multiplayer match lobby and live score state.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "mode": { "type": "string", "enum": ["TDM", "FFA"] },
+        "mapId": { "type": "string", "enum": ["killhouse", "crossfire"] },
+        "status": { "type": "string", "enum": ["waiting", "active", "finished"] },
+        "maxPlayers": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "redScore": { "type": "integer" },
+        "blueScore": { "type": "integer" },
+        "scoreLimit": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostUid", "roomCode", "mode", "mapId", "status", "maxPlayers", "memberUids", "redScore", "blueScore", "scoreLimit", "createdAt", "updatedAt"]
+    },
+    "MatchPlayerState": {
+      "title": "MatchPlayerState",
+      "description": "Real-time 3D player state synced during a multiplayer match.",
+      "type": "object",
+      "properties": {
+        "playerUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "team": { "type": "string", "enum": ["blue", "red"] },
+        "operatorId": { "type": "string" },
+        "weaponId": { "type": "string" },
+        "camoId": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "yaw": { "type": "number" },
+        "pitch": { "type": "number" },
+        "hp": { "type": "integer" },
+        "alive": { "type": "boolean" },
+        "crouching": { "type": "boolean" },
+        "firing": { "type": "boolean" },
+        "kills": { "type": "integer" },
+        "deaths": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playerUid", "displayName", "team", "operatorId", "weaponId", "camoId", "x", "y", "z", "yaw", "pitch", "hp", "alive", "crouching", "firing", "kills", "deaths", "memberUids", "updatedAt"]
+    },
+    "MatchEvent": {
+      "title": "MatchEvent",
+      "description": "Immutable combat event (hit, kill, grenade) broadcast to match members.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["hit", "kill", "grenade"] },
+        "damage": { "type": "integer" },
+        "headshot": { "type": "boolean" },
+        "weaponName": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "targetUid", "eventType", "damage", "headshot", "weaponName", "x", "y", "z", "memberUids", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Operator profile and career stats (owner-only)."
+    },
+    "/users/{userId}/loadouts/{loadoutId}": {
+      "schema": { "$ref": "#/entities/LoadoutConfig" },
+      "description": "Saved custom Gunsmith weapon loadouts (owner-only)."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Saved controls, graphics, audio, and HUD preferences (owner-only)."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Multiplayer match lobbies and live scores."
+    },
+    "/matches/{matchId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/MatchPlayerState" },
+      "description": "Live 3D state of players inside a match."
+    },
+    "/matches/{matchId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/MatchEvent" },
+      "description": "Immutable live combat events inside a match."
+    }
+  }
+}

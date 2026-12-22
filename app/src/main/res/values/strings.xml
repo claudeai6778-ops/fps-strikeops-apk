@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Strike Ops</string>
+    <string name="tagline">TACTICAL 3D MULTIPLAYER FPS</string>
+    <string name="sign_in_google">SIGN IN WITH GOOGLE</string>
+    <string name="sign_out">SIGN OUT</string>
+    <string name="play_multiplayer">MULTIPLAYER</string>
+    <string name="play_solo">DEPLOY NOW</string>
+    <string name="nav_loadout">LOADOUT</string>
+    <string name="nav_operators">OPERATORS</string>
+    <string name="nav_settings">SETTINGS</string>
+    <string name="gunsmith_title">GUNSMITH</string>
+    <string name="create_room">CREATE ROOM</string>
+    <string name="join_by_code">JOIN BY CODE</string>
+    <string name="start_match">START MATCH</string>
+    <string name="victory">VICTORY</string>
+    <string name="defeat">DEFEAT</string>
+    <string name="hud_customize_hint">Drag any control to customize your layout</string>
+</resources>

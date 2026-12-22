@@ -1,0 +1,6 @@
+{
+  "name": "Strike Ops",
+  "description": "Tactical 3D FPS game with multiplayer lobbies, realistic operators, Gunsmith loadout customization, smooth touch controls, graphics & HUD settings, VFX, and procedural audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
